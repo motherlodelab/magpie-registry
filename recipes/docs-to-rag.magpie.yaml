@@ -1,0 +1,34 @@
+version: 1
+kind: pipeline
+name: Docs to RAG Corpus
+description: Map a documentation sitemap, filter /docs/** routes, extract clean Markdown chunked at 512 tokens, and export JSONL.
+vars:
+  SITE: https://docs.example.com
+  OUT: docs-rag.jsonl
+steps:
+  - id: sitemap
+    type: source
+    config:
+      mode: map
+      url: ${SITE}
+      limit: 200
+  - id: filter-docs
+    type: filter
+    config:
+      include:
+        - /docs/**
+      exclude:
+        - /docs/changelog/**
+      dedupe: true
+  - id: chunk-markdown
+    type: extract
+    config:
+      format: markdown
+      only_main_content: true
+      chunk_tokens: 512
+      chunk_overlap: 64
+  - id: write-corpus
+    type: sink
+    config:
+      format: jsonl
+      out: ${OUT}

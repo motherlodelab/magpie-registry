@@ -1,0 +1,97 @@
+{
+  "pack_version": 1,
+  "exported_at": "2026-12-30T00:00:00Z",
+  "magpie_version": "0.6.0",
+  "entries": [
+    {
+      "schema_hash": "17d3156891e70cfcdc76829df3f3c5dcfa7144df877f7bab50576ee4bfe6805e",
+      "domain": "quotes.toscrape.com",
+      "fields": {
+        "page_title": {
+          "type": "css",
+          "expr": "h1 a",
+          "coerce": "trim",
+          "null_rate": 0
+        },
+        "next_page": {
+          "type": "css",
+          "expr": "li.next a",
+          "coerce": "trim",
+          "null_rate": 0.1
+        }
+      },
+      "fingerprints": {
+        "page_title": {
+          "tag": "a",
+          "parent": "h1"
+        },
+        "next_page": {
+          "tag": "a",
+          "parent": "li.next"
+        }
+      },
+      "synthesized_at": "2026-12-30T00:00:00Z",
+      "samples_used": 5,
+      "engine_version": 3,
+      "item": {
+        "container": "div.quote",
+        "container_fp": {
+          "tag": "div",
+          "classes": [
+            "quote"
+          ],
+          "parent": "div.col-md-8"
+        },
+        "fields": {
+          "quotes.text": {
+            "type": "css",
+            "expr": "span.text",
+            "coerce": "trim",
+            "null_rate": 0
+          },
+          "quotes.author": {
+            "type": "css",
+            "expr": "small.author",
+            "coerce": "trim",
+            "null_rate": 0
+          },
+          "quotes.tags": {
+            "type": "css",
+            "expr": "div.tags a.tag",
+            "coerce": "trim",
+            "null_rate": 0.02
+          }
+        },
+        "field_fps": {
+          "quotes.text": {
+            "tag": "span",
+            "classes": [
+              "text"
+            ],
+            "attrs": {
+              "itemprop": "text"
+            },
+            "parent": "div.quote"
+          },
+          "quotes.author": {
+            "tag": "small",
+            "classes": [
+              "author"
+            ],
+            "attrs": {
+              "itemprop": "author"
+            },
+            "parent": "span"
+          },
+          "quotes.tags": {
+            "tag": "a",
+            "classes": [
+              "tag"
+            ],
+            "parent": "div.tags"
+          }
+        }
+      }
+    }
+  ]
+}

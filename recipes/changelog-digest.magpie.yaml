@@ -1,0 +1,34 @@
+version: 1
+kind: pipeline
+name: Changelog Digest
+description: Map product changelog and release notes pages, filter relevant paths, summarize updates, and write JSONL.
+vars:
+  SITE: https://example.com
+  OUT: changelog-digest.jsonl
+steps:
+  - id: discover-changelogs
+    type: source
+    config:
+      mode: map
+      url: ${SITE}
+      limit: 100
+  - id: filter-releases
+    type: filter
+    config:
+      include:
+        - /changelog/**
+        - /releases/**
+      dedupe: true
+      max_items: 30
+  - id: summarize-releases
+    type: extract
+    config:
+      format: markdown
+      only_main_content: true
+      summarize: true
+      max_sentences: 4
+  - id: write-digest
+    type: sink
+    config:
+      format: jsonl
+      out: ${OUT}

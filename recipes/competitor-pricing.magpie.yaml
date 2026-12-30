@@ -1,0 +1,31 @@
+version: 1
+kind: pipeline
+name: Competitor Pricing Table
+description: Fetch a curated list of competitor pricing pages, dedupe URLs, extract clean main content, and export a CSV table.
+vars:
+  URL_A: https://competitor-a.example.com/pricing
+  URL_B: https://competitor-b.example.com/pricing
+  OUT: competitor-pricing.csv
+steps:
+  - id: pricing-urls
+    type: source
+    config:
+      mode: urls
+      urls:
+        - ${URL_A}
+        - ${URL_B}
+  - id: dedupe-urls
+    type: filter
+    config:
+      dedupe: true
+  - id: extract-pricing
+    type: extract
+    config:
+      format: markdown
+      only_main_content: true
+      render: auto
+  - id: export-csv
+    type: sink
+    config:
+      format: csv
+      out: ${OUT}

@@ -1,0 +1,32 @@
+version: 1
+kind: pipeline
+name: E-commerce Monitor
+description: Discover product pages from a sitemap, filter product URLs, extract structured product data, and save to JSONL.
+vars:
+  SITE: https://shop.example.com
+  OUT: ecommerce-products.jsonl
+steps:
+  - id: discover
+    type: source
+    config:
+      mode: map
+      url: ${SITE}
+      limit: 50
+  - id: filter-products
+    type: filter
+    config:
+      include:
+        - /products/**
+        - /product/**
+      dedupe: true
+      max_items: 50
+  - id: extract-products
+    type: extract
+    config:
+      vertical: ecommerce_product
+      render: auto
+  - id: write-jsonl
+    type: sink
+    config:
+      format: jsonl
+      out: ${OUT}

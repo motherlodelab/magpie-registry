@@ -1,0 +1,30 @@
+version: 1
+kind: pipeline
+name: SERP Audit
+description: Search a target query, dedupe ranking URLs, summarize each landing page, and export results to CSV.
+vars:
+  QUERY: local web scraping tools
+  OUT: serp-audit.csv
+steps:
+  - id: search-serp
+    type: source
+    config:
+      mode: search
+      query: ${QUERY}
+      limit: 10
+  - id: dedupe-hits
+    type: filter
+    config:
+      dedupe: true
+      max_items: 10
+  - id: summarize-pages
+    type: extract
+    config:
+      format: markdown
+      summarize: true
+      max_sentences: 3
+  - id: export-csv
+    type: sink
+    config:
+      format: csv
+      out: ${OUT}

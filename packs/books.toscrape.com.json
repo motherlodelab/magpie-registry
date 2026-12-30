@@ -1,0 +1,131 @@
+{
+  "pack_version": 1,
+  "exported_at": "2026-12-30T00:00:00Z",
+  "magpie_version": "0.6.0",
+  "entries": [
+    {
+      "schema_hash": "83fd6801169016489da25b8fc6aee69ebd00486050afe6952303e2267b307fbc",
+      "domain": "books.toscrape.com",
+      "fields": {
+        "title": {
+          "type": "css",
+          "expr": "div.product_main h1",
+          "coerce": "trim",
+          "null_rate": 0
+        },
+        "price": {
+          "type": "css",
+          "expr": "div.product_main p.price_color",
+          "regex": "([0-9]+\\.[0-9]{2})",
+          "coerce": "float",
+          "null_rate": 0
+        },
+        "availability": {
+          "type": "css",
+          "expr": "div.product_main p.instock.availability",
+          "regex": "([0-9]+)\\s+available",
+          "coerce": "int",
+          "null_rate": 0
+        },
+        "upc": {
+          "type": "css",
+          "expr": "table.table.table-striped tr:nth-of-type(1) td",
+          "coerce": "trim",
+          "null_rate": 0
+        },
+        "description": {
+          "type": "css",
+          "expr": "div#product_description + p",
+          "coerce": "trim",
+          "null_rate": 0.05
+        }
+      },
+      "fingerprints": {
+        "title": {
+          "tag": "h1",
+          "parent": "div.product_main"
+        },
+        "price": {
+          "tag": "p",
+          "classes": [
+            "price_color"
+          ],
+          "parent": "div.product_main",
+          "num_text": true
+        },
+        "availability": {
+          "tag": "p",
+          "classes": [
+            "instock",
+            "availability"
+          ],
+          "parent": "div.product_main"
+        },
+        "upc": {
+          "tag": "td",
+          "parent": "tr"
+        },
+        "description": {
+          "tag": "p",
+          "parent": "article.product_page"
+        }
+      },
+      "synthesized_at": "2026-12-30T00:00:00Z",
+      "samples_used": 5,
+      "engine_version": 3,
+      "item": {
+        "container": "article.product_pod",
+        "container_fp": {
+          "tag": "article",
+          "classes": [
+            "product_pod"
+          ],
+          "parent": "li"
+        },
+        "fields": {
+          "books.title": {
+            "type": "css",
+            "expr": "h3 a",
+            "coerce": "trim",
+            "null_rate": 0
+          },
+          "books.price": {
+            "type": "css",
+            "expr": "div.product_price p.price_color",
+            "regex": "([0-9]+\\.[0-9]{2})",
+            "coerce": "float",
+            "null_rate": 0
+          },
+          "books.availability": {
+            "type": "css",
+            "expr": "div.product_price p.instock.availability",
+            "coerce": "trim",
+            "null_rate": 0
+          }
+        },
+        "field_fps": {
+          "books.title": {
+            "tag": "a",
+            "parent": "h3"
+          },
+          "books.price": {
+            "tag": "p",
+            "classes": [
+              "price_color"
+            ],
+            "parent": "div.product_price",
+            "num_text": true
+          },
+          "books.availability": {
+            "tag": "p",
+            "classes": [
+              "instock",
+              "availability"
+            ],
+            "parent": "div.product_price"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "pack_version": 1,
+  "exported_at": "2026-12-30T00:00:00Z",
+  "magpie_version": "0.6.0",
+  "entries": [
+    {
+      "schema_hash": "2e4e35e56c0cd454b757a28bca402ac36205a6c7b9aad8e556b03e2dbd52d43a",
+      "domain": "news.ycombinator.com",
+      "fields": {
+        "page_name": {
+          "type": "css",
+          "expr": "b.hnname a",
+          "coerce": "trim",
+          "null_rate": 0
+        },
+        "more_link": {
+          "type": "css",
+          "expr": "a.morelink",
+          "coerce": "trim",
+          "null_rate": 0.05
+        }
+      },
+      "fingerprints": {
+        "page_name": {
+          "tag": "a",
+          "parent": "b.hnname"
+        },
+        "more_link": {
+          "tag": "a",
+          "classes": [
+            "morelink"
+          ],
+          "parent": "td.title"
+        }
+      },
+      "synthesized_at": "2026-12-30T00:00:00Z",
+      "samples_used": 5,
+      "engine_version": 3,
+      "item": {
+        "container": "tr.athing",
+        "container_fp": {
+          "tag": "tr",
+          "classes": [
+            "athing"
+          ],
+          "parent": "tbody"
+        },
+        "fields": {
+          "stories.rank": {
+            "type": "css",
+            "expr": "span.rank",
+            "regex": "([0-9]+)",
+            "coerce": "int",
+            "null_rate": 0
+          },
+          "stories.title": {
+            "type": "css",
+            "expr": "span.titleline > a",
+            "coerce": "trim",
+            "null_rate": 0
+          },
+          "stories.site": {
+            "type": "css",
+            "expr": "span.sitestr",
+            "coerce": "trim",
+            "null_rate": 0.08
+          }
+        },
+        "field_fps": {
+          "stories.rank": {
+            "tag": "span",
+            "classes": [
+              "rank"
+            ],
+            "parent": "td.title",
+            "num_text": true
+          },
+          "stories.title": {
+            "tag": "a",
+            "parent": "span.titleline"
+          },
+          "stories.site": {
+            "tag": "span",
+            "classes": [
+              "sitestr"
+            ],
+            "parent": "a"
+          }
+        }
+      }
+    }
+  ]
+}

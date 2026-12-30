@@ -1,0 +1,51 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      magpie_version:
+        description: "Released magpie version without leading v (e.g. 0.6.0 or 0.7.0)"
+        type: string
+        required: false
+        default: "0.6.0"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MAGPIE_VERSION: ${{ inputs.magpie_version || '0.6.0' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download and verify released magpie binary
+        run: |
+          set -euo pipefail
+          ARCHIVE="magpie_${MAGPIE_VERSION}_linux_amd64.tar.gz"
+          BASE_URL="https://github.com/motherlodelab/magpie/releases/download/v${MAGPIE_VERSION}"
+          WORKDIR="$RUNNER_TEMP/magpie-release"
+          mkdir -p "$WORKDIR"
+          curl -fsSL "$BASE_URL/$ARCHIVE" -o "$WORKDIR/$ARCHIVE"
+          curl -fsSL "$BASE_URL/SHA256SUMS" -o "$WORKDIR/SHA256SUMS"
+          (cd "$WORKDIR" && grep "  ${ARCHIVE}\$" SHA256SUMS | sha256sum -c -)
+          tar -xzf "$WORKDIR/$ARCHIVE" -C "$WORKDIR" magpie
+          chmod +x "$WORKDIR/magpie"
+          "$WORKDIR/magpie" --version
+
+      - name: Verify index.json is up to date and deterministic
+        run: |
+          set -euo pipefail
+          ./scripts/build-index.sh
+          git diff --exit-code index.json
+
+      - name: Verify index integrity, packs, and recipes
+        run: |
+          set -euo pipefail
+          MAGPIE_BIN="$RUNNER_TEMP/magpie-release/magpie" ./scripts/verify-index.sh

@@ -1,0 +1,116 @@
+{
+  "base_url": "https://raw.githubusercontent.com/motherlodelab/magpie-registry/main",
+  "packs": {
+    "books.toscrape.com": {
+      "title": "Books to Scrape Catalog & Product Pack",
+      "description": "Book detail and catalog listing selectors for books.toscrape.com (title, price, availability, UPC, description).",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "ecommerce",
+        "books",
+        "sandbox",
+        "starter"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    "news.ycombinator.com": {
+      "title": "Hacker News Front Page Pack",
+      "description": "Story rank, title, source domain, and pagination selectors for news.ycombinator.com.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "news",
+        "tech",
+        "aggregator",
+        "starter"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    "quotes.toscrape.com": {
+      "title": "Quotes to Scrape List Pack",
+      "description": "Quote text, author, tags, and pagination selectors for quotes.toscrape.com.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "quotes",
+        "sandbox",
+        "list",
+        "starter"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    }
+  },
+  "recipes": {
+    "changelog-digest": {
+      "title": "Changelog Digest",
+      "description": "Map product changelog and release notes pages, filter relevant paths, summarize updates, and write JSONL.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "changelog",
+        "monitoring",
+        "summaries"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    "competitor-pricing": {
+      "title": "Competitor Pricing Table",
+      "description": "Fetch a curated list of competitor pricing pages, dedupe URLs, extract clean main content, and export a CSV table.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "competitive-intel",
+        "pricing",
+        "csv"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    "docs-to-rag": {
+      "title": "Docs to RAG Corpus",
+      "description": "Map a documentation sitemap, filter /docs/** routes, extract clean Markdown chunked at 512 tokens, and export JSONL.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "rag",
+        "docs",
+        "markdown",
+        "ai"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    "ecommerce-monitor": {
+      "title": "E-commerce Monitor",
+      "description": "Discover product pages from a sitemap, filter product URLs, extract structured product data, and save to JSONL.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "ecommerce",
+        "products",
+        "jsonl"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    "serp-audit": {
+      "title": "SERP Audit",
+      "description": "Search a target query, dedupe ranking URLs, summarize each landing page, and export results to CSV.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "seo",
+        "research",
+        "serp",
+        "csv"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    }
+  }
+}
