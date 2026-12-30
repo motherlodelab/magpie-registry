@@ -1,0 +1,30 @@
+version: 1
+kind: pipeline
+name: Brand Reviews Monitor
+description: Collect Trustpilot business ratings and reviews for your brand and competitors with zero LLM into JSONL for sentiment and rating-drop monitoring.
+vars:
+  REVIEW_A: https://www.trustpilot.com/review/example.com
+  REVIEW_B: https://www.trustpilot.com/review/competitor.example.com
+  OUT: brand-reviews.jsonl
+steps:
+  - id: review-pages
+    type: source
+    config:
+      mode: urls
+      urls:
+        - ${REVIEW_A}
+        - ${REVIEW_B}
+  - id: dedupe-pages
+    type: filter
+    config:
+      dedupe: true
+  - id: extract-reviews
+    type: extract
+    config:
+      vertical: trustpilot
+      render: static
+  - id: write-jsonl
+    type: sink
+    config:
+      format: jsonl
+      out: ${OUT}

@@ -1,0 +1,30 @@
+version: 1
+kind: pipeline
+name: YouTube Knowledge Base
+description: Extract structured video metadata from a curated list of YouTube URLs with zero LLM into JSONL for local archive search and research.
+vars:
+  VIDEO_A: https://www.youtube.com/watch?v=dQw4w9WgXcQ
+  VIDEO_B: https://www.youtube.com/watch?v=jNQXAC9IVRw
+  OUT: youtube-knowledge.jsonl
+steps:
+  - id: video-urls
+    type: source
+    config:
+      mode: urls
+      urls:
+        - ${VIDEO_A}
+        - ${VIDEO_B}
+  - id: dedupe-videos
+    type: filter
+    config:
+      dedupe: true
+  - id: extract-youtube
+    type: extract
+    config:
+      vertical: youtube
+      render: static
+  - id: write-jsonl
+    type: sink
+    config:
+      format: jsonl
+      out: ${OUT}

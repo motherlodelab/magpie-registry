@@ -59,6 +59,20 @@
       "magpie_min_version": "0.6.0",
       "updated_at": "2026-12-30T00:00:00Z"
     },
+    "brand-reviews-monitor": {
+      "title": "Brand Reviews Monitor",
+      "description": "Collect Trustpilot business ratings and reviews for your brand and competitors with zero LLM into JSONL for sentiment and rating-drop monitoring.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "reviews",
+        "trustpilot",
+        "brand",
+        "jsonl"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
     "changelog-digest": {
       "title": "Changelog Digest",
       "description": "Map product changelog and release notes pages, filter relevant paths, summarize updates, and write JSONL.",
@@ -126,6 +140,76 @@
       "magpie_min_version": "0.6.0",
       "updated_at": "2026-12-30T00:00:00Z"
     },
+    "job-board-hiring-tracker": {
+      "title": "Job Board Hiring Tracker",
+      "description": "Map company career pages, filter job listings, extract structured JobPosting JSON-LD with zero LLM, and store in SQLite to track hiring velocity.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "jobs",
+        "hiring",
+        "competitive-intel",
+        "sqlite"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    "local-business-directory": {
+      "title": "Local Business Directory",
+      "description": "Map store or franchise location pages, extract structured LocalBusiness JSON-LD (address, phone, hours) with zero LLM, and export CSV.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "leads",
+        "local-business",
+        "directory",
+        "csv"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    "package-registry-watcher": {
+      "title": "PyPI Package Watcher",
+      "description": "Track Python package release versions, classifiers, and metadata via the zero-LLM PyPI JSON API vertical into JSONL for dependency monitoring.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "pypi",
+        "packages",
+        "dependencies",
+        "jsonl"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    "reddit-community-pulse": {
+      "title": "Reddit Community Pulse",
+      "description": "Harvest recent posts from target subreddits with zero LLM via the reddit vertical into JSONL for product feedback and trend monitoring.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "reddit",
+        "community",
+        "feedback",
+        "jsonl"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    "rss-news-digest": {
+      "title": "RSS & Atom News Digest",
+      "description": "Aggregate items from multiple RSS or Atom feeds with zero LLM into JSONL for recurring Watch diffs and local semantic archive search.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "rss",
+        "news",
+        "feeds",
+        "jsonl"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
     "saas-pricing-tracker": {
       "title": "SaaS Pricing Tracker",
       "description": "Track competitor SaaS pricing pages into a local SQLite database for run-over-run delta queries and row-level price alerts.",
@@ -168,6 +252,20 @@
       "magpie_min_version": "0.6.0",
       "updated_at": "2026-12-30T00:00:00Z"
     },
+    "shopify-catalog-tracker": {
+      "title": "Shopify Catalog Tracker",
+      "description": "Discover Shopify product pages, extract live prices, variants, and availability via /products/{handle}.js with zero LLM, and save to SQLite for delta alerts.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "shopify",
+        "ecommerce",
+        "pricing",
+        "sqlite"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
     "tos-subprocessor-watch": {
       "title": "ToS & Subprocessor Watch",
       "description": "Snapshot vendor Terms of Service, Privacy Policy, and Subprocessor pages into SQLite for compliance diffing and change alerts.",
@@ -178,6 +276,20 @@
         "legal",
         "monitoring",
         "sqlite"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    "youtube-channel-knowledge": {
+      "title": "YouTube Knowledge Base",
+      "description": "Extract structured video metadata from a curated list of YouTube URLs with zero LLM into JSONL for local archive search and research.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "youtube",
+        "video",
+        "rag",
+        "jsonl"
       ],
       "magpie_min_version": "0.6.0",
       "updated_at": "2026-12-30T00:00:00Z"

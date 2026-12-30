@@ -1,0 +1,31 @@
+version: 1
+kind: pipeline
+name: Shopify Catalog Tracker
+description: Discover Shopify product pages, extract live prices, variants, and availability via /products/{handle}.js with zero LLM, and save to SQLite for delta alerts.
+vars:
+  STORE: https://shop.example.com
+  OUT: shopify-catalog.sqlite
+steps:
+  - id: discover-products
+    type: source
+    config:
+      mode: map
+      url: ${STORE}
+      limit: 100
+  - id: filter-products
+    type: filter
+    config:
+      include:
+        - /products/**
+      dedupe: true
+      max_items: 100
+  - id: extract-shopify
+    type: extract
+    config:
+      vertical: shopify_product
+      render: static
+  - id: save-sqlite
+    type: sink
+    config:
+      format: sqlite
+      out: ${OUT}

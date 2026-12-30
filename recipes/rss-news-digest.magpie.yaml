@@ -1,0 +1,30 @@
+version: 1
+kind: pipeline
+name: RSS & Atom News Digest
+description: Aggregate items from multiple RSS or Atom feeds with zero LLM into JSONL for recurring Watch diffs and local semantic archive search.
+vars:
+  FEED_A: https://blog.golang.org/feed.atom
+  FEED_B: https://magpiescraper.com/changelog/rss.xml
+  OUT: rss-digest.jsonl
+steps:
+  - id: feed-urls
+    type: source
+    config:
+      mode: urls
+      urls:
+        - ${FEED_A}
+        - ${FEED_B}
+  - id: dedupe-feeds
+    type: filter
+    config:
+      dedupe: true
+  - id: extract-feeds
+    type: extract
+    config:
+      vertical: rss
+      render: static
+  - id: write-jsonl
+    type: sink
+    config:
+      format: jsonl
+      out: ${OUT}

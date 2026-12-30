@@ -1,0 +1,32 @@
+version: 1
+kind: pipeline
+name: Local Business Directory
+description: Map store or franchise location pages, extract structured LocalBusiness JSON-LD (address, phone, hours) with zero LLM, and export CSV.
+vars:
+  SITE: https://locations.example.com
+  OUT: local-businesses.csv
+steps:
+  - id: discover-locations
+    type: source
+    config:
+      mode: map
+      url: ${SITE}
+      limit: 100
+  - id: filter-locations
+    type: filter
+    config:
+      include:
+        - /locations/**
+        - /stores/**
+      dedupe: true
+      max_items: 100
+  - id: extract-business
+    type: extract
+    config:
+      vertical: local_business
+      render: auto
+  - id: export-csv
+    type: sink
+    config:
+      format: csv
+      out: ${OUT}

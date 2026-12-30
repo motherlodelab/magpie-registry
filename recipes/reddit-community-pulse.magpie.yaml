@@ -1,0 +1,30 @@
+version: 1
+kind: pipeline
+name: Reddit Community Pulse
+description: Harvest recent posts from target subreddits with zero LLM via the reddit vertical into JSONL for product feedback and trend monitoring.
+vars:
+  SUB_A: https://www.reddit.com/r/golang/
+  SUB_B: https://www.reddit.com/r/webscraping/
+  OUT: reddit-pulse.jsonl
+steps:
+  - id: subreddit-urls
+    type: source
+    config:
+      mode: urls
+      urls:
+        - ${SUB_A}
+        - ${SUB_B}
+  - id: dedupe-subs
+    type: filter
+    config:
+      dedupe: true
+  - id: extract-reddit
+    type: extract
+    config:
+      vertical: reddit
+      render: static
+  - id: write-jsonl
+    type: sink
+    config:
+      format: jsonl
+      out: ${OUT}

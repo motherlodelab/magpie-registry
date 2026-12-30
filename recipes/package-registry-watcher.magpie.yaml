@@ -1,0 +1,30 @@
+version: 1
+kind: pipeline
+name: PyPI Package Watcher
+description: Track Python package release versions, classifiers, and metadata via the zero-LLM PyPI JSON API vertical into JSONL for dependency monitoring.
+vars:
+  PKG_A: https://pypi.org/project/httpx/
+  PKG_B: https://pypi.org/project/pydantic/
+  OUT: pypi-packages.jsonl
+steps:
+  - id: package-urls
+    type: source
+    config:
+      mode: urls
+      urls:
+        - ${PKG_A}
+        - ${PKG_B}
+  - id: dedupe-packages
+    type: filter
+    config:
+      dedupe: true
+  - id: extract-pypi
+    type: extract
+    config:
+      vertical: pypi
+      render: static
+  - id: write-jsonl
+    type: sink
+    config:
+      format: jsonl
+      out: ${OUT}

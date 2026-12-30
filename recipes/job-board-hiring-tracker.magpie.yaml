@@ -1,0 +1,32 @@
+version: 1
+kind: pipeline
+name: Job Board Hiring Tracker
+description: Map company career pages, filter job listings, extract structured JobPosting JSON-LD with zero LLM, and store in SQLite to track hiring velocity.
+vars:
+  SITE: https://careers.example.com
+  OUT: job-postings.sqlite
+steps:
+  - id: discover-jobs
+    type: source
+    config:
+      mode: map
+      url: ${SITE}
+      limit: 100
+  - id: filter-jobs
+    type: filter
+    config:
+      include:
+        - /jobs/**
+        - /careers/**
+      dedupe: true
+      max_items: 80
+  - id: extract-jobs
+    type: extract
+    config:
+      vertical: job_posting
+      render: auto
+  - id: save-sqlite
+    type: sink
+    config:
+      format: sqlite
+      out: ${OUT}
