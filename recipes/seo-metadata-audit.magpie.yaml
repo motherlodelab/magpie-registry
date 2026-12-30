@@ -1,0 +1,32 @@
+version: 1
+kind: pipeline
+name: SEO Metadata Audit
+description: Map a site's URLs, extract Open Graph and page metadata with zero LLM via the og vertical, and export an Excel workbook.
+vars:
+  SITE: https://example.com
+  OUT: seo-metadata-audit.xlsx
+steps:
+  - id: discover-pages
+    type: source
+    config:
+      mode: map
+      url: ${SITE}
+      limit: 100
+  - id: filter-pages
+    type: filter
+    config:
+      exclude:
+        - /assets/**
+        - /static/**
+      dedupe: true
+      max_items: 100
+  - id: extract-meta
+    type: extract
+    config:
+      vertical: og
+      render: static
+  - id: export-xlsx
+    type: sink
+    config:
+      format: xlsx
+      out: ${OUT}

@@ -66,6 +66,26 @@
   ],
   "recipes": [
     {
+      "id": "arxiv-research-harvester",
+      "slug": "arxiv-research-harvester",
+      "kind": "pipeline",
+      "title": "arXiv Research Harvester",
+      "description": "Extract structured paper metadata and abstracts from arXiv URLs with zero LLM via the arxiv vertical into JSONL for local archive search.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "research",
+        "arxiv",
+        "rag",
+        "jsonl"
+      ],
+      "path": "recipes/arxiv-research-harvester.magpie.yaml",
+      "sha256": "13bdb4bed803bb496d8c08255e20886072a46b35e2f75f2e0d940f3acdee9fc3",
+      "size_bytes": 704,
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    {
       "id": "changelog-digest",
       "slug": "changelog-digest",
       "kind": "pipeline",
@@ -143,6 +163,66 @@
       "updated_at": "2026-12-30T00:00:00Z"
     },
     {
+      "id": "github-releases-digest",
+      "slug": "github-releases-digest",
+      "kind": "pipeline",
+      "title": "GitHub Releases Digest",
+      "description": "Collect structured release metadata from tracked GitHub repositories via the zero-LLM github_repo vertical and write JSONL.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "github",
+        "releases",
+        "monitoring",
+        "jsonl"
+      ],
+      "path": "recipes/github-releases-digest.magpie.yaml",
+      "sha256": "7fe910a42c14bea9cef1c821a9f63e5d061052d488e56fb11cbecf90b0ba640d",
+      "size_bytes": 724,
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    {
+      "id": "saas-pricing-tracker",
+      "slug": "saas-pricing-tracker",
+      "kind": "pipeline",
+      "title": "SaaS Pricing Tracker",
+      "description": "Track competitor SaaS pricing pages into a local SQLite database for run-over-run delta queries and row-level price alerts.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "competitive-intel",
+        "pricing",
+        "sqlite",
+        "alerts"
+      ],
+      "path": "recipes/saas-pricing-tracker.magpie.yaml",
+      "sha256": "7086696e3cd4cfdfa7516a1eb5467bad4000c2c8dfeff2d4e14389852c84f943",
+      "size_bytes": 728,
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    {
+      "id": "seo-metadata-audit",
+      "slug": "seo-metadata-audit",
+      "kind": "pipeline",
+      "title": "SEO Metadata Audit",
+      "description": "Map a site's URLs, extract Open Graph and page metadata with zero LLM via the og vertical, and export an Excel workbook.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "seo",
+        "metadata",
+        "audit",
+        "xlsx"
+      ],
+      "path": "recipes/seo-metadata-audit.magpie.yaml",
+      "sha256": "0195e4faf76736f776dedd2bb663d5794edd11f782025fb8c9bbe6859c4bec3f",
+      "size_bytes": 683,
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    {
       "id": "serp-audit",
       "slug": "serp-audit",
       "kind": "pipeline",
@@ -159,6 +239,26 @@
       "path": "recipes/serp-audit.magpie.yaml",
       "sha256": "f1a0a76037d054415be7db826c73c7a1fa81fcd6de87ae55c796fd586c43089a",
       "size_bytes": 623,
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    {
+      "id": "tos-subprocessor-watch",
+      "slug": "tos-subprocessor-watch",
+      "kind": "pipeline",
+      "title": "ToS & Subprocessor Watch",
+      "description": "Snapshot vendor Terms of Service, Privacy Policy, and Subprocessor pages into SQLite for compliance diffing and change alerts.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "compliance",
+        "legal",
+        "monitoring",
+        "sqlite"
+      ],
+      "path": "recipes/tos-subprocessor-watch.magpie.yaml",
+      "sha256": "4b6e0f89cff5e76471b218430e3d5bfad4702816532d0e22ddcf2d0e9220f0bc",
+      "size_bytes": 831,
       "magpie_min_version": "0.6.0",
       "updated_at": "2026-12-30T00:00:00Z"
     }

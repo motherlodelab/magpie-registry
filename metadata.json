@@ -45,6 +45,20 @@
     }
   },
   "recipes": {
+    "arxiv-research-harvester": {
+      "title": "arXiv Research Harvester",
+      "description": "Extract structured paper metadata and abstracts from arXiv URLs with zero LLM via the arxiv vertical into JSONL for local archive search.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "research",
+        "arxiv",
+        "rag",
+        "jsonl"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
     "changelog-digest": {
       "title": "Changelog Digest",
       "description": "Map product changelog and release notes pages, filter relevant paths, summarize updates, and write JSONL.",
@@ -98,6 +112,48 @@
       "magpie_min_version": "0.6.0",
       "updated_at": "2026-12-30T00:00:00Z"
     },
+    "github-releases-digest": {
+      "title": "GitHub Releases Digest",
+      "description": "Collect structured release metadata from tracked GitHub repositories via the zero-LLM github_repo vertical and write JSONL.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "github",
+        "releases",
+        "monitoring",
+        "jsonl"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    "saas-pricing-tracker": {
+      "title": "SaaS Pricing Tracker",
+      "description": "Track competitor SaaS pricing pages into a local SQLite database for run-over-run delta queries and row-level price alerts.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "competitive-intel",
+        "pricing",
+        "sqlite",
+        "alerts"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    "seo-metadata-audit": {
+      "title": "SEO Metadata Audit",
+      "description": "Map a site's URLs, extract Open Graph and page metadata with zero LLM via the og vertical, and export an Excel workbook.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "seo",
+        "metadata",
+        "audit",
+        "xlsx"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
     "serp-audit": {
       "title": "SERP Audit",
       "description": "Search a target query, dedupe ranking URLs, summarize each landing page, and export results to CSV.",
@@ -108,6 +164,20 @@
         "research",
         "serp",
         "csv"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2026-12-30T00:00:00Z"
+    },
+    "tos-subprocessor-watch": {
+      "title": "ToS & Subprocessor Watch",
+      "description": "Snapshot vendor Terms of Service, Privacy Policy, and Subprocessor pages into SQLite for compliance diffing and change alerts.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "compliance",
+        "legal",
+        "monitoring",
+        "sqlite"
       ],
       "magpie_min_version": "0.6.0",
       "updated_at": "2026-12-30T00:00:00Z"

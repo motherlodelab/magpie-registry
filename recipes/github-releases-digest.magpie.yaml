@@ -1,0 +1,30 @@
+version: 1
+kind: pipeline
+name: GitHub Releases Digest
+description: Collect structured release metadata from tracked GitHub repositories via the zero-LLM github_repo vertical and write JSONL.
+vars:
+  REPO_A: https://github.com/motherlodelab/magpie/releases
+  REPO_B: https://github.com/wailsapp/wails/releases
+  OUT: github-releases.jsonl
+steps:
+  - id: tracked-repos
+    type: source
+    config:
+      mode: urls
+      urls:
+        - ${REPO_A}
+        - ${REPO_B}
+  - id: dedupe-repos
+    type: filter
+    config:
+      dedupe: true
+  - id: extract-releases
+    type: extract
+    config:
+      vertical: github_repo
+      render: static
+  - id: write-jsonl
+    type: sink
+    config:
+      format: jsonl
+      out: ${OUT}

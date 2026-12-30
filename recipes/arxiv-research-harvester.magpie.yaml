@@ -1,0 +1,30 @@
+version: 1
+kind: pipeline
+name: arXiv Research Harvester
+description: Extract structured paper metadata and abstracts from arXiv URLs with zero LLM via the arxiv vertical into JSONL for local archive search.
+vars:
+  PAPER_A: https://arxiv.org/abs/1706.03762
+  PAPER_B: https://arxiv.org/abs/2005.11401
+  OUT: arxiv-papers.jsonl
+steps:
+  - id: paper-urls
+    type: source
+    config:
+      mode: urls
+      urls:
+        - ${PAPER_A}
+        - ${PAPER_B}
+  - id: dedupe-papers
+    type: filter
+    config:
+      dedupe: true
+  - id: extract-arxiv
+    type: extract
+    config:
+      vertical: arxiv
+      render: static
+  - id: write-jsonl
+    type: sink
+    config:
+      format: jsonl
+      out: ${OUT}

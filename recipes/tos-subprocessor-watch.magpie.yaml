@@ -1,0 +1,33 @@
+version: 1
+kind: pipeline
+name: ToS & Subprocessor Watch
+description: Snapshot vendor Terms of Service, Privacy Policy, and Subprocessor pages into SQLite for compliance diffing and change alerts.
+vars:
+  TERMS_URL: https://vendor.example.com/terms
+  PRIVACY_URL: https://vendor.example.com/privacy
+  SUBPROCESSORS_URL: https://vendor.example.com/subprocessors
+  OUT: legal-watch.sqlite
+steps:
+  - id: legal-pages
+    type: source
+    config:
+      mode: urls
+      urls:
+        - ${TERMS_URL}
+        - ${PRIVACY_URL}
+        - ${SUBPROCESSORS_URL}
+  - id: dedupe-pages
+    type: filter
+    config:
+      dedupe: true
+  - id: extract-policy
+    type: extract
+    config:
+      format: markdown
+      only_main_content: true
+      render: auto
+  - id: save-sqlite
+    type: sink
+    config:
+      format: sqlite
+      out: ${OUT}
