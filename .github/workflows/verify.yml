@@ -11,7 +11,7 @@ on:
         description: "Released magpie version without leading v (e.g. 0.6.0 or 0.7.0)"
         type: string
         required: false
-        default: "0.6.0"
+        default: "0.7.0"
 
 permissions:
   contents: read
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      MAGPIE_VERSION: ${{ inputs.magpie_version || '0.6.0' }}
+      MAGPIE_VERSION: ${{ inputs.magpie_version || '0.7.0' }}
     steps:
       - uses: actions/checkout@v4
 
