@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T00:00:00Z",
+  "generated_at": "2027-01-02T00:00:00Z",
   "base_url": "https://raw.githubusercontent.com/motherlodelab/magpie-registry/main",
   "packs": [
     {
@@ -24,6 +24,66 @@
       "updated_at": "2026-12-30T00:00:00Z"
     },
     {
+      "id": "crates.io",
+      "domain": "crates.io",
+      "title": "crates.io Rust Package Pack",
+      "description": "Crate header metadata and release version history selectors (EngineVersion 4) for crates.io.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "rust",
+        "packages",
+        "developer",
+        "starter"
+      ],
+      "path": "packs/crates.io.json",
+      "sha256": "a5fb2aea6a386bfd18839a9486893ac46fc267cb6b499e8ea8da202979d11194",
+      "size_bytes": 1622,
+      "engine_version": 4,
+      "magpie_min_version": "0.9.2",
+      "updated_at": "2027-01-02T00:00:00Z"
+    },
+    {
+      "id": "en.wikipedia.org",
+      "domain": "en.wikipedia.org",
+      "title": "Wikipedia Article & Sections Pack",
+      "description": "Article title, lead paragraph, short description, and section heading list selectors (EngineVersion 4) for en.wikipedia.org.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "knowledge",
+        "reference",
+        "wikipedia",
+        "starter"
+      ],
+      "path": "packs/en.wikipedia.org.json",
+      "sha256": "72454b29825bcdee309e0ad42cecacafef84bf5526ff045d343a658a03719459",
+      "size_bytes": 1468,
+      "engine_version": 4,
+      "magpie_min_version": "0.9.2",
+      "updated_at": "2027-01-02T00:00:00Z"
+    },
+    {
+      "id": "lobste.rs",
+      "domain": "lobste.rs",
+      "title": "Lobsters Front Page Pack",
+      "description": "Front-page story title, score, and source domain selectors for lobste.rs.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "news",
+        "tech",
+        "community",
+        "starter"
+      ],
+      "path": "packs/lobste.rs.json",
+      "sha256": "76a22a3ee56c496b0bc84ff108764eb276b6adc45b0a8570b7e0023705a34b79",
+      "size_bytes": 1680,
+      "engine_version": 3,
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2027-01-02T00:00:00Z"
+    },
+    {
       "id": "news.ycombinator.com",
       "domain": "news.ycombinator.com",
       "title": "Hacker News Front Page Pack",
@@ -42,6 +102,46 @@
       "engine_version": 3,
       "magpie_min_version": "0.6.0",
       "updated_at": "2026-12-30T00:00:00Z"
+    },
+    {
+      "id": "pkg.go.dev",
+      "domain": "pkg.go.dev",
+      "title": "pkg.go.dev Go Module Docs Pack",
+      "description": "Go module title, version, license, and exported symbol list selectors (EngineVersion 4) for pkg.go.dev.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "go",
+        "packages",
+        "docs",
+        "starter"
+      ],
+      "path": "packs/pkg.go.dev.json",
+      "sha256": "6dbc31b6389e5efa89f165aed3758a3ff6d9509e1631e45a0a1ec8a046e33f4a",
+      "size_bytes": 1765,
+      "engine_version": 4,
+      "magpie_min_version": "0.9.2",
+      "updated_at": "2027-01-02T00:00:00Z"
+    },
+    {
+      "id": "pypi.org",
+      "domain": "pypi.org",
+      "title": "PyPI Project & Releases Pack",
+      "description": "Python package header, pip install command, and release timeline selectors (EngineVersion 4) for pypi.org.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "python",
+        "pypi",
+        "packages",
+        "starter"
+      ],
+      "path": "packs/pypi.org.json",
+      "sha256": "9f9cfe72b38ba5e7cdb91e0f3df42a8ddec03b939b2a4aface20db2f0973caa1",
+      "size_bytes": 1972,
+      "engine_version": 4,
+      "magpie_min_version": "0.9.2",
+      "updated_at": "2027-01-02T00:00:00Z"
     },
     {
       "id": "quotes.toscrape.com",
@@ -106,6 +206,26 @@
       "updated_at": "2026-12-30T00:00:00Z"
     },
     {
+      "id": "catalog-to-parquet-s3",
+      "slug": "catalog-to-parquet-s3",
+      "kind": "pipeline",
+      "title": "Catalog to Parquet & S3",
+      "description": "Map catalog pages, extract Open Graph metadata with zero LLM, and export ZSTD Parquet ready for DuckDB analytics or S3 sync.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "ecommerce",
+        "parquet",
+        "duckdb",
+        "s3"
+      ],
+      "path": "recipes/catalog-to-parquet-s3.magpie.yaml",
+      "sha256": "2ae7af82e8800b008170e7c556033df2f4dd19999fea63cc744a2226b047b996",
+      "size_bytes": 698,
+      "magpie_min_version": "0.9.2",
+      "updated_at": "2027-01-02T00:00:00Z"
+    },
+    {
       "id": "changelog-digest",
       "slug": "changelog-digest",
       "kind": "pipeline",
@@ -125,6 +245,26 @@
       "updated_at": "2026-12-30T00:00:00Z"
     },
     {
+      "id": "competitor-monitor-webhook",
+      "slug": "competitor-monitor-webhook",
+      "kind": "watch",
+      "title": "Competitor JSON Monitor with Webhook",
+      "description": "Watch a public JSON pricing or status endpoint with semantic JSON diffing and trigger a webhook on change.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "monitoring",
+        "watch",
+        "json-diff",
+        "webhook"
+      ],
+      "path": "recipes/competitor-monitor-webhook.magpie.yaml",
+      "sha256": "a6c6764cb3f96404c172b9afac141a76448c1381bd6ee01076245f666c43f0a9",
+      "size_bytes": 399,
+      "magpie_min_version": "0.9.2",
+      "updated_at": "2027-01-02T00:00:00Z"
+    },
+    {
       "id": "competitor-pricing",
       "slug": "competitor-pricing",
       "kind": "pipeline",
@@ -142,6 +282,26 @@
       "size_bytes": 721,
       "magpie_min_version": "0.6.0",
       "updated_at": "2026-12-30T00:00:00Z"
+    },
+    {
+      "id": "docs-crawl-postgres-sink",
+      "slug": "docs-crawl-postgres-sink",
+      "kind": "pipeline",
+      "title": "Docs Crawl to PostgreSQL JSONL",
+      "description": "Map documentation pages, clean main-content Markdown, and emit JSONL ready for lossless PostgreSQL COPY ingestion.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "docs",
+        "postgres",
+        "jsonl",
+        "etl"
+      ],
+      "path": "recipes/docs-crawl-postgres-sink.magpie.yaml",
+      "sha256": "fd2dc744e03a0fe1df2cba39c888318ed05b8c63d9dcbf20e68bb82f4847881c",
+      "size_bytes": 730,
+      "magpie_min_version": "0.9.2",
+      "updated_at": "2027-01-02T00:00:00Z"
     },
     {
       "id": "docs-to-rag",
@@ -181,6 +341,26 @@
       "size_bytes": 696,
       "magpie_min_version": "0.6.0",
       "updated_at": "2026-12-30T00:00:00Z"
+    },
+    {
+      "id": "entity-dossier",
+      "slug": "entity-dossier",
+      "kind": "pipeline",
+      "title": "Entity Dossier (DNS + RDAP + CT Logs)",
+      "description": "Zero-LLM OSINT recon dossier merging DNS, RDAP registration, and Certificate Transparency logs into a single JSONL record.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "osint",
+        "dns",
+        "rdap",
+        "dossier"
+      ],
+      "path": "recipes/entity-dossier.magpie.yaml",
+      "sha256": "3daa968323c4f5d5862812c1021188aa128502b306e431292b99fda778e21321",
+      "size_bytes": 773,
+      "magpie_min_version": "0.9.2",
+      "updated_at": "2027-01-02T00:00:00Z"
     },
     {
       "id": "github-releases-digest",

@@ -1,0 +1,13 @@
+version: 1
+kind: watch
+name: Competitor JSON Monitor with Webhook
+description: Monitor a public JSON pricing or status endpoint for semantic key/value changes and notify an automation webhook on diff.
+vars:
+  URL: https://status.example.com/api/v2/summary.json
+  EVERY: 15m
+  WEBHOOK: https://hooks.example.com/magpie-alert
+url: ${URL}
+every: ${EVERY}
+once: true
+json_diff: true
+webhook: ${WEBHOOK}

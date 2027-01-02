@@ -1,0 +1,30 @@
+version: 1
+kind: pipeline
+name: Catalog to Parquet & S3
+description: Map catalog pages, extract Open Graph product metadata with zero LLM, and export ZSTD Parquet ready for DuckDB analytics or `magpie sync push --target s3`.
+vars:
+  SITE: https://books.toscrape.com
+  OUT: catalog.parquet
+steps:
+  - id: discover-catalog
+    type: source
+    config:
+      mode: map
+      url: ${SITE}
+  - id: filter-catalog
+    type: filter
+    config:
+      include:
+        - "**/catalogue/**"
+      dedupe: true
+      max_items: 100
+  - id: extract-og
+    type: extract
+    config:
+      vertical: og
+      render: static
+  - id: write-parquet
+    type: sink
+    config:
+      format: parquet
+      out: ${OUT}

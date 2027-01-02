@@ -15,6 +15,48 @@
       "magpie_min_version": "0.6.0",
       "updated_at": "2026-12-30T00:00:00Z"
     },
+    "crates.io": {
+      "title": "crates.io Rust Package Pack",
+      "description": "Crate header metadata and release version history selectors (EngineVersion 4) for crates.io.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "rust",
+        "packages",
+        "developer",
+        "starter"
+      ],
+      "magpie_min_version": "0.9.2",
+      "updated_at": "2027-01-02T00:00:00Z"
+    },
+    "en.wikipedia.org": {
+      "title": "Wikipedia Article & Sections Pack",
+      "description": "Article title, lead paragraph, short description, and section heading list selectors (EngineVersion 4) for en.wikipedia.org.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "knowledge",
+        "reference",
+        "wikipedia",
+        "starter"
+      ],
+      "magpie_min_version": "0.9.2",
+      "updated_at": "2027-01-02T00:00:00Z"
+    },
+    "lobste.rs": {
+      "title": "Lobsters Front Page Pack",
+      "description": "Front-page story title, score, and source domain selectors for lobste.rs.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "news",
+        "tech",
+        "community",
+        "starter"
+      ],
+      "magpie_min_version": "0.6.0",
+      "updated_at": "2027-01-02T00:00:00Z"
+    },
     "news.ycombinator.com": {
       "title": "Hacker News Front Page Pack",
       "description": "Story rank, title, source domain, and pagination selectors for news.ycombinator.com.",
@@ -28,6 +70,34 @@
       ],
       "magpie_min_version": "0.6.0",
       "updated_at": "2026-12-30T00:00:00Z"
+    },
+    "pkg.go.dev": {
+      "title": "pkg.go.dev Go Module Docs Pack",
+      "description": "Go module title, version, license, and exported symbol list selectors (EngineVersion 4) for pkg.go.dev.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "go",
+        "packages",
+        "docs",
+        "starter"
+      ],
+      "magpie_min_version": "0.9.2",
+      "updated_at": "2027-01-02T00:00:00Z"
+    },
+    "pypi.org": {
+      "title": "PyPI Project & Releases Pack",
+      "description": "Python package header, pip install command, and release timeline selectors (EngineVersion 4) for pypi.org.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "python",
+        "pypi",
+        "packages",
+        "starter"
+      ],
+      "magpie_min_version": "0.9.2",
+      "updated_at": "2027-01-02T00:00:00Z"
     },
     "quotes.toscrape.com": {
       "title": "Quotes to Scrape List Pack",
@@ -73,6 +143,20 @@
       "magpie_min_version": "0.6.0",
       "updated_at": "2026-12-30T00:00:00Z"
     },
+    "catalog-to-parquet-s3": {
+      "title": "Catalog to Parquet & S3",
+      "description": "Map catalog pages, extract Open Graph metadata with zero LLM, and export ZSTD Parquet ready for DuckDB analytics or S3 sync.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "ecommerce",
+        "parquet",
+        "duckdb",
+        "s3"
+      ],
+      "magpie_min_version": "0.9.2",
+      "updated_at": "2027-01-02T00:00:00Z"
+    },
     "changelog-digest": {
       "title": "Changelog Digest",
       "description": "Map product changelog and release notes pages, filter relevant paths, summarize updates, and write JSONL.",
@@ -86,6 +170,20 @@
       "magpie_min_version": "0.6.0",
       "updated_at": "2026-12-30T00:00:00Z"
     },
+    "competitor-monitor-webhook": {
+      "title": "Competitor JSON Monitor with Webhook",
+      "description": "Watch a public JSON pricing or status endpoint with semantic JSON diffing and trigger a webhook on change.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "monitoring",
+        "watch",
+        "json-diff",
+        "webhook"
+      ],
+      "magpie_min_version": "0.9.2",
+      "updated_at": "2027-01-02T00:00:00Z"
+    },
     "competitor-pricing": {
       "title": "Competitor Pricing Table",
       "description": "Fetch a curated list of competitor pricing pages, dedupe URLs, extract clean main content, and export a CSV table.",
@@ -98,6 +196,20 @@
       ],
       "magpie_min_version": "0.6.0",
       "updated_at": "2026-12-30T00:00:00Z"
+    },
+    "docs-crawl-postgres-sink": {
+      "title": "Docs Crawl to PostgreSQL JSONL",
+      "description": "Map documentation pages, clean main-content Markdown, and emit JSONL ready for lossless PostgreSQL COPY ingestion.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "docs",
+        "postgres",
+        "jsonl",
+        "etl"
+      ],
+      "magpie_min_version": "0.9.2",
+      "updated_at": "2027-01-02T00:00:00Z"
     },
     "docs-to-rag": {
       "title": "Docs to RAG Corpus",
@@ -125,6 +237,20 @@
       ],
       "magpie_min_version": "0.6.0",
       "updated_at": "2026-12-30T00:00:00Z"
+    },
+    "entity-dossier": {
+      "title": "Entity Dossier (DNS + RDAP + CT Logs)",
+      "description": "Zero-LLM OSINT recon dossier merging DNS, RDAP registration, and Certificate Transparency logs into a single JSONL record.",
+      "license": "MIT",
+      "author": "motherlodelab",
+      "tags": [
+        "osint",
+        "dns",
+        "rdap",
+        "dossier"
+      ],
+      "magpie_min_version": "0.9.2",
+      "updated_at": "2027-01-02T00:00:00Z"
     },
     "github-releases-digest": {
       "title": "GitHub Releases Digest",
