@@ -1,0 +1,31 @@
+version: 1
+kind: pipeline
+name: Docs Crawl to PostgreSQL JSONL
+description: Discover documentation routes, extract clean main-content Markdown, and emit JSONL ready for PostgreSQL COPY ingestion (`examples/exporters/postgres-copy.sh`).
+vars:
+  SITE: https://docs.example.com
+  OUT: docs-postgres.jsonl
+steps:
+  - id: map-docs
+    type: source
+    config:
+      mode: map
+      url: ${SITE}
+  - id: filter-docs
+    type: filter
+    config:
+      include:
+        - "**/docs/**"
+      dedupe: true
+      max_items: 100
+  - id: extract-markdown
+    type: extract
+    config:
+      format: markdown
+      only_main_content: true
+      render: static
+  - id: emit-jsonl
+    type: sink
+    config:
+      format: jsonl
+      out: ${OUT}

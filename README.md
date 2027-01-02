@@ -9,7 +9,7 @@ Every entry in `index.json` carries a SHA-256 digest and byte size verified by C
 ```text
 index.json                   # Generated static v1 index (do not hand-edit)
 metadata.json                # Curated metadata (title, description, license, tags)
-packs/<domain>.json          # Audited selector packs (pack_version: 1, engine_version: 1..3)
+packs/<domain>.json          # Audited selector packs (pack_version: 1, engine_version: 1..4)
 recipes/<slug>.magpie.yaml   # Audited recipes (version: 1)
 scripts/build-index.sh       # Deterministically regenerates index.json
 scripts/verify-index.sh      # Verifies index.json, digests, paths, and dry-run CLI checks
@@ -22,7 +22,7 @@ scripts/verify-index.sh      # Verifies index.json, digests, paths, and dry-run 
    ```bash
    magpie cache export --domain example.com -o packs/example.com.json
    ```
-2. Verify the pack contains no credentials, cookies, tokens, or personal data, and uses `pack_version: 1` with `engine_version` `1..3`.
+2. Verify the pack contains no credentials, cookies, tokens, or personal data, and uses `pack_version: 1` with `engine_version` `1..4`.
 3. Add the pack's catalog entry to `metadata.json` under `"packs"`.
 4. Regenerate `index.json` and run verification:
    ```bash

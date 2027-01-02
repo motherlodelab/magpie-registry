@@ -8,10 +8,10 @@ on:
   workflow_dispatch:
     inputs:
       magpie_version:
-        description: "Released magpie version without leading v (e.g. 0.6.0 or 0.7.0)"
+        description: "Released magpie version without leading v (e.g. 0.9.2)"
         type: string
         required: false
-        default: "0.7.0"
+        default: "0.9.2"
 
 permissions:
   contents: read
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      MAGPIE_VERSION: ${{ inputs.magpie_version || '0.7.0' }}
+      MAGPIE_VERSION: ${{ inputs.magpie_version || '0.9.2' }}
     steps:
       - uses: actions/checkout@v4
 

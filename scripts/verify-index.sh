@@ -129,8 +129,8 @@ for i, entry in enumerate(packs):
     ):
         continue
     ev = entry.get("engine_version")
-    if not isinstance(ev, int) or isinstance(ev, bool) or not (1 <= ev <= 3):
-        fail(f"{label}: engine_version must be integer 1..3 (got {ev!r})")
+    if not isinstance(ev, int) or isinstance(ev, bool) or not (1 <= ev <= 4):
+        fail(f"{label}: engine_version must be integer 1..4 (got {ev!r})")
     pid = entry.get("id", "")
     if pid in seen_pack_ids:
         fail(f"{label}: duplicate pack id {pid!r}")

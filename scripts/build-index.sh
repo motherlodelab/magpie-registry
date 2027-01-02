@@ -84,7 +84,7 @@ for p in pack_files:
     if domains != {pack_id}:
         sys.exit(f"build-index: {p.name}: entry domains {sorted(domains)} must match filename {pack_id!r}")
     engine_versions = [e.get("engine_version") for e in entries]
-    if not all(isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 3 for v in engine_versions):
+    if not all(isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 4 for v in engine_versions):
         sys.exit(f"build-index: {p.name}: invalid engine_version values {engine_versions!r}")
 
     sha256, size_bytes = file_digest_and_size(p)
